@@ -84,7 +84,10 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'publish_tf',
             default_value='true',
-            description='Whether to run robot_state_publisher on this machine',
+            description=(
+                'Whether robot_state_publisher publishes on the global /tf '
+                '(false: <namespace>/tf)'
+            ),
         ),
     ]
 
@@ -201,6 +204,18 @@ def generate_launch_description():
         condition=IfCondition(publish_tf),
     )
 
+    # Jazzy's controller_manager gets robot_description only from this
+    # node's topic, so it runs even when publish_tf is false; its TF then
+    # goes to <namespace>/tf and <namespace>/tf_static, not the global ones.
+    namespaced_tf_robot_state_publisher_node = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        parameters=[{'robot_description': urdf_file, 'use_sim_time': use_sim}],
+        output='both',
+        remappings=[('/tf', 'tf'), ('/tf_static', 'tf_static')],
+        condition=UnlessCondition(publish_tf),
+    )
+
     joint_trajectory_executor = Node(
         package='open_manipulator_bringup',
         executable='joint_trajectory_executor',
@@ -236,6 +251,7 @@ def generate_launch_description():
         control_node,
         robot_controller_spawner,
         robot_state_publisher_node,
+        namespaced_tf_robot_state_publisher_node,
         delay_rviz_after_joint_state_broadcaster_spawner,
         delay_joint_trajectory_executor_after_controllers,
     ])
