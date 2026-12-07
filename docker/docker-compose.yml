@@ -1,10 +1,11 @@
 services:
-  open_manipulator:
-    container_name: open_manipulator
+  jazzy_version:
+    container_name: jazzy_version
     build:
       context: .
       dockerfile: Dockerfile
-    image: robotis/open-manipulator:latest
+    image: jazzy_version:latest
+    pull_policy: never
     tty: true
     restart: always
     cap_add:

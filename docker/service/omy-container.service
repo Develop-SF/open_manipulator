@@ -7,7 +7,7 @@ Requires=docker.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-WorkingDirectory=/data/docker/humble/open_manipulator/docker
+WorkingDirectory=/data/docker/jazzy/open_manipulator/docker
 
 ExecStart=/bin/bash -lc './container.sh start'
 
