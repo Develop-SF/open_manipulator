@@ -52,6 +52,7 @@
         - velocity
 
       allow_partial_joints_goal: true
+      allow_nonzero_velocity_at_trajectory_end: true
 
 /**:
   gpio_command_controller:
@@ -91,6 +92,7 @@
         - velocity
 
       allow_partial_joints_goal: true
+      allow_nonzero_velocity_at_trajectory_end: true
 
 /**:
   la_robotis_gpio_command_controller:
@@ -131,6 +133,7 @@
         - velocity
 
       allow_partial_joints_goal: true
+      allow_nonzero_velocity_at_trajectory_end: true
 
 /**:
   ra_robotis_gpio_command_controller:
