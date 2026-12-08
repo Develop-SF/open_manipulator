@@ -27,12 +27,20 @@ ExecStart=/usr/bin/docker exec jazzy_version bash -lc '\
     publish_tf:=${PUBLISH_TF} \
 '
 
+# ros2_control_node can outlive the launch, e.g. while it retries writes
+# to servos left unpowered by an e-stop. Wait for it (up to 10 s, then
+# SIGKILL) so the serial bus is free before the unit reports stopped.
 ExecStop=/usr/bin/docker exec jazzy_version bash -lc '\
   pkill -2  -f "[r]os2 launch open_manipulator_bringup omy_f3m_follower_ai.launch.py namespace:=${NAMESPACE} " || true; \
   sleep 2; \
   pkill -15 -f "[r]os2 launch open_manipulator_bringup omy_f3m_follower_ai.launch.py namespace:=${NAMESPACE} " || true; \
   sleep 2; \
-  pkill -9  -f "[r]os2 launch open_manipulator_bringup omy_f3m_follower_ai.launch.py namespace:=${NAMESPACE} " || true \
+  pkill -9  -f "[r]os2 launch open_manipulator_bringup omy_f3m_follower_ai.launch.py namespace:=${NAMESPACE} " || true; \
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do \
+    pgrep -f "[r]os2_control_node --ros-args -r __ns:=/${NAMESPACE} " >/dev/null || break; \
+    sleep 0.5; \
+  done; \
+  pkill -9  -f "[r]os2_control_node --ros-args -r __ns:=/${NAMESPACE} " || true \
 '
 
 TimeoutStopSec=20
