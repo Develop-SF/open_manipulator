@@ -1,3 +1,4 @@
+name: omy_jazzy
 services:
   jazzy_version:
     container_name: jazzy_version

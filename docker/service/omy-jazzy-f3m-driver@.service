@@ -1,9 +1,12 @@
-# please copy this file to /etc/systemd/system/omy-f3m-driver@.service
+# please copy this file to /etc/systemd/system/omy-jazzy-f3m-driver@.service
 # please replace %i with the instance name when enabling the service
 [Unit]
-Description=OMY F3M Follower Driver (%i) inside Docker jazzy_version
-After=docker.service omy-container.service
-Requires=docker.service omy-container.service
+Description=OMY Jazzy F3M Follower Driver (%i) inside Docker jazzy_version
+# The Humble driver (omy-f3m-driver@) drives the same Dynamixel buses and
+# DynamixelSDK takes no port lock, so starting this unit stops it first.
+After=docker.service omy-jazzy-container.service omy-f3m-driver@la.service omy-f3m-driver@ra.service
+Requires=docker.service omy-jazzy-container.service
+Conflicts=omy-f3m-driver@la.service omy-f3m-driver@ra.service
 
 [Service]
 Type=simple

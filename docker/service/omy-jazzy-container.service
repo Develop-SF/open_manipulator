@@ -1,6 +1,6 @@
-# please copy this file to /etc/systemd/system/omy-container.service
+# please copy this file to /etc/systemd/system/omy-jazzy-container.service
 [Unit]
-Description=OMY Follower Container Bringup (via container.sh)
+Description=OMY Jazzy Follower Container Bringup (via container.sh)
 After=docker.service
 Requires=docker.service
 
